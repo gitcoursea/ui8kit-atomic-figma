@@ -1,64 +1,914 @@
 {
-  "schema": "urn:gitcourse:figma-spec:1",
-  "source": "ui8kit/design conventions (Figma frame export, simplified)",
-  "file": { "name": "Pulse Product Screen", "page": "Screens", "grid": "8+4", "breakpoint": 1440 },
-  "styles": {
-    "colors": [
-      { "name": "Neutral/Background", "value": "#ffffff" },
-      { "name": "Neutral/Foreground", "value": "#0f172a" },
-      { "name": "Neutral/Card", "value": "#f8fafc" },
-      { "name": "Neutral/Secondary", "value": "#e2e8f0" },
-      { "name": "Neutral/Muted", "value": "#f1f5f9" },
-      { "name": "Neutral/MutedText", "value": "#64748b" },
-      { "name": "Neutral/Border", "value": "#cbd5e1" },
-      { "name": "Brand/Primary", "value": "#0369a1" },
-      { "name": "Brand/OnPrimary", "value": "#f0f9ff" },
-      { "name": "Accent/Surface", "value": "#e0f2fe" },
-      { "name": "Accent/Text", "value": "#075985" },
-      { "name": "Feedback/Danger", "value": "#dc2626" },
-      { "name": "Focus/Ring", "value": "#38bdf8" }
+  "schema": "urn:gitcourse:figma-spec:2",
+  "source": "ui8kit/design conventions: skin, kit pages, dual-mode Figma Variables, text and effect styles (simplified export)",
+  "generator": {
+    "repository": "https://github.com/ui8kit/design",
+    "inputs": [
+      "skins/*.json",
+      "packages/* (atomic levels)",
+      "apps/<app>/app.ts (screens)"
     ],
-    "text": [
-      { "name": "Type/Caption", "fontFamily": "Inter", "fontSize": 12, "lineHeight": 16, "fontWeight": 500 },
-      { "name": "Type/Small", "fontFamily": "Inter", "fontSize": 14, "lineHeight": 24, "fontWeight": 400 },
-      { "name": "Type/Body", "fontFamily": "Inter", "fontSize": 16, "lineHeight": 24, "fontWeight": 400 },
-      { "name": "Type/Lead", "fontFamily": "Inter", "fontSize": 18, "lineHeight": 24, "fontWeight": 400 },
-      { "name": "Type/H4", "fontFamily": "Inter", "fontSize": 20, "lineHeight": 32, "fontWeight": 600 },
-      { "name": "Type/H3", "fontFamily": "Inter", "fontSize": 24, "lineHeight": 32, "fontWeight": 600 },
-      { "name": "Type/H2", "fontFamily": "Inter", "fontSize": 30, "lineHeight": 40, "fontWeight": 700 },
-      { "name": "Type/H1", "fontFamily": "Inter", "fontSize": 36, "lineHeight": 48, "fontWeight": 700 }
+    "outputs": [
+      "figma/<app>.fig",
+      "figma/<app>.manifest.json",
+      "figma/previews/<app>/"
     ],
-    "radii": [
-      { "name": "Radius/Small", "value": 6 },
-      { "name": "Radius/Medium", "value": 8 },
-      { "name": "Radius/Large", "value": 10 },
-      { "name": "Radius/XLarge", "value": 14 }
+    "apps": [
+      "kit",
+      "marketing",
+      "dashboard",
+      "commerce",
+      "cabinet"
     ],
-    "spacing": [
-      { "name": "Space/1", "value": 4 },
-      { "name": "Space/2", "value": 8 },
-      { "name": "Space/3", "value": 12 },
-      { "name": "Space/4", "value": 16 },
-      { "name": "Space/6", "value": 24 },
-      { "name": "Space/8", "value": 32 },
-      { "name": "Space/12", "value": 48 },
-      { "name": "Space/16", "value": 64 },
-      { "name": "Space/24", "value": 96 }
+    "manifest": {
+      "file": "figma/<app>.manifest.json",
+      "fields": [
+        "app",
+        "title",
+        "kitVersion",
+        "sources",
+        "skins",
+        "components",
+        "screens",
+        "engine",
+        "bytes",
+        "sha256",
+        "specSha256"
+      ]
+    }
+  },
+  "skin": {
+    "id": "pulse",
+    "name": "Pulse",
+    "format": "ui8kit/design skins/*.json",
+    "fields": [
+      "id",
+      "name",
+      "radius",
+      "fonts",
+      "fontStyles",
+      "light",
+      "dark",
+      "shadows"
     ]
   },
+  "kitPages": [
+    {
+      "name": "Cover",
+      "kind": "documentation",
+      "description": "Kit cover with the title and the kit version."
+    },
+    {
+      "name": "Read Me",
+      "kind": "documentation",
+      "description": "How to use the kit: variables, modes, styles and the grid."
+    },
+    {
+      "name": "Changelog",
+      "kind": "documentation",
+      "description": "Kit versions and what changed."
+    },
+    {
+      "name": "Foundations",
+      "kind": "foundations",
+      "description": "Variables (Skin, Theme, Spacing), text and effect styles, the grid and the icons. Every layer of the file binds these."
+    },
+    {
+      "name": "Primitives",
+      "kind": "level",
+      "level": "primitive",
+      "description": "Atoms: UI8Kit codegen primitives. Atoms use only foundations."
+    },
+    {
+      "name": "Components",
+      "kind": "level",
+      "level": "component",
+      "description": "Molecules: built from primitives only."
+    },
+    {
+      "name": "Patterns",
+      "kind": "level",
+      "level": "pattern",
+      "description": "Organisms: sections built from components and primitives."
+    },
+    {
+      "name": "Templates",
+      "kind": "level",
+      "level": "template",
+      "description": "Page skeletons: patterns with Slot placeholders. Screens follow them."
+    },
+    {
+      "name": "Screens",
+      "kind": "screens",
+      "description": "Screens hold only instances and layout frames. Each follows a template."
+    },
+    {
+      "name": "Themes",
+      "kind": "themes",
+      "description": "The same screen in every skin and mode: only the variable modes of the frame differ."
+    }
+  ],
+  "file": {
+    "name": "Pulse Product Screen",
+    "app": "marketing",
+    "page": "Screens",
+    "grid": "8+4",
+    "breakpoint": 1440
+  },
+  "variables": [
+    {
+      "name": "Skin",
+      "modes": [
+        "Pulse"
+      ],
+      "description": "One mode per skin. Raw values: color/<token>/light, color/<token>/dark, size/radius-*, font/*.",
+      "variables": [
+        {
+          "name": "color/background/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#ffffff"
+          }
+        },
+        {
+          "name": "color/background/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0b1220"
+          }
+        },
+        {
+          "name": "color/foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0f172a"
+          }
+        },
+        {
+          "name": "color/foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f1f5f9"
+          }
+        },
+        {
+          "name": "color/card/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f8fafc"
+          }
+        },
+        {
+          "name": "color/card/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#111a2e"
+          }
+        },
+        {
+          "name": "color/card-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0f172a"
+          }
+        },
+        {
+          "name": "color/card-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f1f5f9"
+          }
+        },
+        {
+          "name": "color/popover/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#ffffff"
+          }
+        },
+        {
+          "name": "color/popover/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#111a2e"
+          }
+        },
+        {
+          "name": "color/popover-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0f172a"
+          }
+        },
+        {
+          "name": "color/popover-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f1f5f9"
+          }
+        },
+        {
+          "name": "color/primary/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0369a1"
+          }
+        },
+        {
+          "name": "color/primary/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#38bdf8"
+          }
+        },
+        {
+          "name": "color/primary-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f0f9ff"
+          }
+        },
+        {
+          "name": "color/primary-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#082f49"
+          }
+        },
+        {
+          "name": "color/secondary/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#e2e8f0"
+          }
+        },
+        {
+          "name": "color/secondary/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#1e293b"
+          }
+        },
+        {
+          "name": "color/secondary-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0f172a"
+          }
+        },
+        {
+          "name": "color/secondary-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f1f5f9"
+          }
+        },
+        {
+          "name": "color/muted/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#f1f5f9"
+          }
+        },
+        {
+          "name": "color/muted/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#1e293b"
+          }
+        },
+        {
+          "name": "color/muted-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#64748b"
+          }
+        },
+        {
+          "name": "color/muted-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#94a3b8"
+          }
+        },
+        {
+          "name": "color/accent/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#e0f2fe"
+          }
+        },
+        {
+          "name": "color/accent/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0c4a6e"
+          }
+        },
+        {
+          "name": "color/accent-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#075985"
+          }
+        },
+        {
+          "name": "color/accent-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#e0f2fe"
+          }
+        },
+        {
+          "name": "color/destructive/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#dc2626"
+          }
+        },
+        {
+          "name": "color/destructive/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#ef4444"
+          }
+        },
+        {
+          "name": "color/destructive-foreground/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#ffffff"
+          }
+        },
+        {
+          "name": "color/destructive-foreground/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#ffffff"
+          }
+        },
+        {
+          "name": "color/border/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#cbd5e1"
+          }
+        },
+        {
+          "name": "color/border/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#1e293b"
+          }
+        },
+        {
+          "name": "color/input/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#cbd5e1"
+          }
+        },
+        {
+          "name": "color/input/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#334155"
+          }
+        },
+        {
+          "name": "color/ring/light",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#38bdf8"
+          }
+        },
+        {
+          "name": "color/ring/dark",
+          "type": "COLOR",
+          "values": {
+            "Pulse": "#0ea5e9"
+          }
+        },
+        {
+          "name": "size/radius",
+          "type": "FLOAT",
+          "values": {
+            "Pulse": 10
+          }
+        },
+        {
+          "name": "size/radius-sm",
+          "type": "FLOAT",
+          "values": {
+            "Pulse": 6
+          }
+        },
+        {
+          "name": "size/radius-md",
+          "type": "FLOAT",
+          "values": {
+            "Pulse": 8
+          }
+        },
+        {
+          "name": "size/radius-lg",
+          "type": "FLOAT",
+          "values": {
+            "Pulse": 10
+          }
+        },
+        {
+          "name": "size/radius-xl",
+          "type": "FLOAT",
+          "values": {
+            "Pulse": 14
+          }
+        },
+        {
+          "name": "font/sans",
+          "type": "STRING",
+          "values": {
+            "Pulse": "Inter"
+          }
+        },
+        {
+          "name": "font/mono",
+          "type": "STRING",
+          "values": {
+            "Pulse": "JetBrains Mono"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Theme",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "description": "The semantic tokens every layer binds, aliasing the Skin collection.",
+      "variables": [
+        {
+          "name": "background",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/background/light"
+            },
+            "Dark": {
+              "alias": "color/background/dark"
+            }
+          },
+          "codeSyntax": "var(--background)"
+        },
+        {
+          "name": "foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/foreground/light"
+            },
+            "Dark": {
+              "alias": "color/foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--foreground)"
+        },
+        {
+          "name": "card",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/card/light"
+            },
+            "Dark": {
+              "alias": "color/card/dark"
+            }
+          },
+          "codeSyntax": "var(--card)"
+        },
+        {
+          "name": "card-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/card-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/card-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--card-foreground)"
+        },
+        {
+          "name": "popover",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/popover/light"
+            },
+            "Dark": {
+              "alias": "color/popover/dark"
+            }
+          },
+          "codeSyntax": "var(--popover)"
+        },
+        {
+          "name": "popover-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/popover-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/popover-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--popover-foreground)"
+        },
+        {
+          "name": "primary",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/primary/light"
+            },
+            "Dark": {
+              "alias": "color/primary/dark"
+            }
+          },
+          "codeSyntax": "var(--primary)"
+        },
+        {
+          "name": "primary-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/primary-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/primary-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--primary-foreground)"
+        },
+        {
+          "name": "secondary",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/secondary/light"
+            },
+            "Dark": {
+              "alias": "color/secondary/dark"
+            }
+          },
+          "codeSyntax": "var(--secondary)"
+        },
+        {
+          "name": "secondary-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/secondary-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/secondary-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--secondary-foreground)"
+        },
+        {
+          "name": "muted",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/muted/light"
+            },
+            "Dark": {
+              "alias": "color/muted/dark"
+            }
+          },
+          "codeSyntax": "var(--muted)"
+        },
+        {
+          "name": "muted-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/muted-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/muted-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--muted-foreground)"
+        },
+        {
+          "name": "accent",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/accent/light"
+            },
+            "Dark": {
+              "alias": "color/accent/dark"
+            }
+          },
+          "codeSyntax": "var(--accent)"
+        },
+        {
+          "name": "accent-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/accent-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/accent-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--accent-foreground)"
+        },
+        {
+          "name": "destructive",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/destructive/light"
+            },
+            "Dark": {
+              "alias": "color/destructive/dark"
+            }
+          },
+          "codeSyntax": "var(--destructive)"
+        },
+        {
+          "name": "destructive-foreground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/destructive-foreground/light"
+            },
+            "Dark": {
+              "alias": "color/destructive-foreground/dark"
+            }
+          },
+          "codeSyntax": "var(--destructive-foreground)"
+        },
+        {
+          "name": "border",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/border/light"
+            },
+            "Dark": {
+              "alias": "color/border/dark"
+            }
+          },
+          "codeSyntax": "var(--border)"
+        },
+        {
+          "name": "input",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/input/light"
+            },
+            "Dark": {
+              "alias": "color/input/dark"
+            }
+          },
+          "codeSyntax": "var(--input)"
+        },
+        {
+          "name": "ring",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "color/ring/light"
+            },
+            "Dark": {
+              "alias": "color/ring/dark"
+            }
+          },
+          "codeSyntax": "var(--ring)"
+        },
+        {
+          "name": "radius-sm",
+          "type": "FLOAT",
+          "values": {
+            "Light": {
+              "alias": "size/radius-sm"
+            },
+            "Dark": {
+              "alias": "size/radius-sm"
+            }
+          },
+          "codeSyntax": "var(--radius-sm)"
+        },
+        {
+          "name": "radius-md",
+          "type": "FLOAT",
+          "values": {
+            "Light": {
+              "alias": "size/radius-md"
+            },
+            "Dark": {
+              "alias": "size/radius-md"
+            }
+          },
+          "codeSyntax": "var(--radius-md)"
+        },
+        {
+          "name": "radius-lg",
+          "type": "FLOAT",
+          "values": {
+            "Light": {
+              "alias": "size/radius-lg"
+            },
+            "Dark": {
+              "alias": "size/radius-lg"
+            }
+          },
+          "codeSyntax": "var(--radius-lg)"
+        },
+        {
+          "name": "radius-xl",
+          "type": "FLOAT",
+          "values": {
+            "Light": {
+              "alias": "size/radius-xl"
+            },
+            "Dark": {
+              "alias": "size/radius-xl"
+            }
+          },
+          "codeSyntax": "var(--radius-xl)"
+        },
+        {
+          "name": "font-sans",
+          "type": "STRING",
+          "values": {
+            "Light": {
+              "alias": "font/sans"
+            },
+            "Dark": {
+              "alias": "font/sans"
+            }
+          },
+          "codeSyntax": "var(--font-sans)"
+        },
+        {
+          "name": "font-mono",
+          "type": "STRING",
+          "values": {
+            "Light": {
+              "alias": "font/mono"
+            },
+            "Dark": {
+              "alias": "font/mono"
+            }
+          },
+          "codeSyntax": "var(--font-mono)"
+        }
+      ]
+    },
+    {
+      "name": "Spacing",
+      "modes": [
+        "8+4"
+      ],
+      "description": "space/N is N x 4 px.",
+      "variables": [
+        {
+          "name": "space/1",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 4
+          }
+        },
+        {
+          "name": "space/2",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 8
+          }
+        },
+        {
+          "name": "space/3",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 12
+          }
+        },
+        {
+          "name": "space/4",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 16
+          }
+        },
+        {
+          "name": "space/6",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 24
+          }
+        },
+        {
+          "name": "space/8",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 32
+          }
+        },
+        {
+          "name": "space/12",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 48
+          }
+        },
+        {
+          "name": "space/16",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 64
+          }
+        },
+        {
+          "name": "space/24",
+          "type": "FLOAT",
+          "values": {
+            "8+4": 96
+          }
+        }
+      ]
+    }
+  ],
+  "styles": {
+    "text": [
+      {"name": "text-xs/medium", "fontFamily": "Inter", "fontSize": 12, "lineHeight": 16, "fontWeight": 500},
+      {"name": "text-sm/normal", "fontFamily": "Inter", "fontSize": 14, "lineHeight": 24, "fontWeight": 400},
+      {"name": "text-base/normal", "fontFamily": "Inter", "fontSize": 16, "lineHeight": 24, "fontWeight": 400},
+      {"name": "text-lg/normal", "fontFamily": "Inter", "fontSize": 18, "lineHeight": 24, "fontWeight": 400},
+      {"name": "text-xl/semibold", "fontFamily": "Inter", "fontSize": 20, "lineHeight": 32, "fontWeight": 600},
+      {"name": "text-2xl/semibold", "fontFamily": "Inter", "fontSize": 24, "lineHeight": 32, "fontWeight": 600},
+      {"name": "text-3xl/bold", "fontFamily": "Inter", "fontSize": 30, "lineHeight": 40, "fontWeight": 700},
+      {"name": "text-4xl/bold", "fontFamily": "Inter", "fontSize": 36, "lineHeight": 48, "fontWeight": 700}
+    ],
+    "effect": [
+      {"name": "shadow-xs", "type": "DROP_SHADOW"},
+      {"name": "shadow-sm", "type": "DROP_SHADOW"},
+      {"name": "shadow-md", "type": "DROP_SHADOW"},
+      {"name": "shadow-lg", "type": "DROP_SHADOW"},
+      {"name": "ring/focus", "type": "DROP_SHADOW"},
+      {"name": "ring/invalid", "type": "DROP_SHADOW"}
+    ],
+    "radii": [
+      {"name": "radius-sm", "value": 6},
+      {"name": "radius-md", "value": 8},
+      {"name": "radius-lg", "value": 10},
+      {"name": "radius-xl", "value": 14}
+    ],
+    "spacing": [
+      {"name": "space/1", "value": 4},
+      {"name": "space/2", "value": 8},
+      {"name": "space/3", "value": 12},
+      {"name": "space/4", "value": 16},
+      {"name": "space/6", "value": 24},
+      {"name": "space/8", "value": 32},
+      {"name": "space/12", "value": 48},
+      {"name": "space/16", "value": 64},
+      {"name": "space/24", "value": 96}
+    ]
+  },
+  "library": {
+    "files": [
+      "kit.fig",
+      "marketing.fig",
+      "dashboard.fig",
+      "commerce.fig",
+      "cabinet.fig"
+    ],
+    "note": "Every app file carries its own copy of the kit pages, built from the same packages, so component sets, variant names and property names are identical in kit.fig and in every app file. Variables are matched by collection and variable name.",
+    "swapLibrary": "Import kit.fig and publish it as a library; import an app file and use Swap library in the Assets panel to replace the local components with the published kit, matching by name. Status in ui8kit/design: not verified end to end yet."
+  },
   "nodes": [
-    { "id": "20:1", "name": "Button", "type": "COMPONENT_SET", "variants": { "Variant": ["Default", "Secondary", "Outline", "Ghost"], "Size": [ { "name": "sm", "height": 32, "paddingX": 12 }, { "name": "default", "height": 36, "paddingX": 16 }, { "name": "lg", "height": 48, "paddingX": 24 } ] }, "fillStyle": "Brand/Primary", "textStyle": "Type/Small", "radiusStyle": "Radius/Medium", "instances": [] },
-    { "id": "20:2", "name": "Badge", "type": "COMPONENT_SET", "variants": { "Variant": ["Default", "Secondary", "Outline", "Destructive"] }, "height": 24, "paddingX": 8, "paddingY": 4, "fillStyle": "Accent/Surface", "textStyle": "Type/Caption", "radiusStyle": "Radius/XLarge", "instances": [] },
-    { "id": "20:3", "name": "Text", "type": "COMPONENT_SET", "variants": { "Size": ["xs", "sm", "base", "lg"], "Tone": ["default", "muted"] }, "textStyle": "Type/Body", "instances": [] },
-    { "id": "20:4", "name": "Title", "type": "COMPONENT_SET", "variants": { "Level": ["1", "2", "3", "4"] }, "textStyle": "Type/H1", "instances": [] },
-    { "id": "30:1", "name": "StatCard", "type": "COMPONENT", "layoutMode": "VERTICAL", "padding": 24, "itemSpacing": 8, "fillStyle": "Neutral/Card", "strokeStyle": "Neutral/Border", "radiusStyle": "Radius/Large", "instances": ["Text", "Title", "Badge"] },
-    { "id": "30:2", "name": "NavItem", "type": "COMPONENT", "layoutMode": "HORIZONTAL", "paddingX": 16, "paddingY": 8, "itemSpacing": 10, "textStyle": "Type/Small", "radiusStyle": "Radius/Medium", "instances": ["Text"] },
-    { "id": "30:3", "name": "PricingCard", "type": "COMPONENT", "layoutMode": "VERTICAL", "padding": 20, "itemSpacing": 16, "fillStyle": "Neutral/Card", "strokeStyle": "Neutral/Border", "radiusStyle": "Radius/XLarge", "instances": ["Badge", "Title", "Text", "Button"] },
-    { "id": "40:1", "name": "Header", "type": "FRAME", "role": "banner", "width": 1440, "height": 64, "layoutMode": "HORIZONTAL", "paddingX": 32, "paddingY": 8, "itemSpacing": 16, "fillStyle": "Neutral/Background", "strokeStyle": "Neutral/Border", "instances": ["Text", "NavItem", "NavItem", "NavItem", "Button"] },
-    { "id": "40:2", "name": "Footer", "type": "FRAME", "role": "contentinfo", "width": 1440, "layoutMode": "HORIZONTAL", "paddingX": 32, "paddingY": 48, "itemSpacing": 32, "fillStyle": "Neutral/Muted", "instances": ["Text", "NavItem", "NavItem", "NavItem"] },
-    { "id": "50:1", "name": "HeroBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 24, "fillStyle": "Neutral/Background", "instances": ["Badge", "Title", "Text", "Button", "Button"] },
-    { "id": "50:2", "name": "FeaturesBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 32, "fillStyle": "Neutral/Muted", "instances": ["Title", "Text", "StatCard", "StatCard", "StatCard"] },
-    { "id": "50:3", "name": "PricingBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 32, "fillStyle": "Neutral/Background", "instances": ["Title", "Text", "PricingCard", "PricingCard", "PricingCard"] },
-    { "id": "60:1", "name": "ProductScreen", "type": "FRAME", "role": "screen", "width": 1440, "layoutMode": "VERTICAL", "itemSpacing": 0, "fillStyle": "Neutral/Background", "instances": ["Header", "HeroBlock", "FeaturesBlock", "PricingBlock", "Footer"] }
+    {"id": "20:1", "name": "Button", "type": "COMPONENT_SET", "variants": {"Variant": ["Default", "Secondary", "Outline", "Ghost"], "Size": [{"name": "sm", "height": 32, "paddingX": 12}, {"name": "default", "height": 36, "paddingX": 16}, {"name": "lg", "height": 48, "paddingX": 24}]}, "fill": "primary", "textStyle": "text-sm/normal", "radius": "radius-md", "instances": []},
+    {"id": "20:2", "name": "Badge", "type": "COMPONENT_SET", "variants": {"Variant": ["Default", "Secondary", "Outline", "Destructive"]}, "height": 24, "paddingX": 8, "paddingY": 4, "fill": "accent", "textStyle": "text-xs/medium", "radius": "radius-xl", "instances": []},
+    {"id": "20:3", "name": "Text", "type": "COMPONENT_SET", "variants": {"Size": ["xs", "sm", "base", "lg"], "Tone": ["default", "muted"]}, "textStyle": "text-base/normal", "instances": []},
+    {"id": "20:4", "name": "Title", "type": "COMPONENT_SET", "variants": {"Level": ["1", "2", "3", "4"]}, "textStyle": "text-4xl/bold", "instances": []},
+    {"id": "30:1", "name": "StatCard", "type": "COMPONENT", "layoutMode": "VERTICAL", "padding": 24, "itemSpacing": 8, "fill": "card", "stroke": "border", "radius": "radius-lg", "instances": ["Text", "Title", "Badge"]},
+    {"id": "30:2", "name": "NavItem", "type": "COMPONENT", "layoutMode": "HORIZONTAL", "paddingX": 16, "paddingY": 8, "itemSpacing": 10, "textStyle": "text-sm/normal", "radius": "radius-md", "instances": ["Text"]},
+    {"id": "30:3", "name": "PricingCard", "type": "COMPONENT", "layoutMode": "VERTICAL", "padding": 20, "itemSpacing": 16, "fill": "card", "stroke": "border", "radius": "radius-xl", "instances": ["Badge", "Title", "Text", "Button"]},
+    {"id": "40:1", "name": "Header", "type": "FRAME", "role": "banner", "width": 1440, "height": 64, "layoutMode": "HORIZONTAL", "paddingX": 32, "paddingY": 8, "itemSpacing": 16, "fill": "background", "stroke": "border", "instances": ["Text", "NavItem", "NavItem", "NavItem", "Button"]},
+    {"id": "40:2", "name": "Footer", "type": "FRAME", "role": "contentinfo", "width": 1440, "layoutMode": "HORIZONTAL", "paddingX": 32, "paddingY": 48, "itemSpacing": 32, "fill": "muted", "instances": ["Text", "NavItem", "NavItem", "NavItem"]},
+    {"id": "50:1", "name": "HeroBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 24, "fill": "background", "instances": ["Badge", "Title", "Text", "Button", "Button"]},
+    {"id": "50:2", "name": "FeaturesBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 32, "fill": "muted", "instances": ["Title", "Text", "StatCard", "StatCard", "StatCard"]},
+    {"id": "50:3", "name": "PricingBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 32, "fill": "background", "instances": ["Title", "Text", "PricingCard", "PricingCard", "PricingCard"]},
+    {"id": "60:1", "name": "ProductScreen", "type": "FRAME", "role": "screen", "width": 1440, "layoutMode": "VERTICAL", "itemSpacing": 0, "fill": "background", "instances": ["Header", "HeroBlock", "FeaturesBlock", "PricingBlock", "Footer"]}
   ]
 }

@@ -13,6 +13,7 @@ Document the Figma-to-UI8Kit workflow you just performed as a reusable skill, ba
    - `## Verified Workflow` — the audit, tokens, decomposition and composition you did
    - `## Token Mapping` — mention at least a colour role (for example `primary`), the `space-N` tokens and the `8+4` grid
    - `## Layer Dependency Rules` — name atoms, components, organisms, blocks and screens and show the direction with `->`
+   - `## Kit and Library` — explain how `ui8kit/design` compiles `skins/*.json` and the atomic specs into `<app>.fig` plus `<app>.manifest.json`, that `kit.fig` is published as a library and app files (`marketing.fig`, `dashboard.fig`, `cabinet.fig`) relink to it with **Swap library** because component names are identical across files, and that the Theme modes `Light` and `Dark` switch the semantic colours
    - `## Key Commands` — include `sh starter/verify-design.sh`
    - `## CI Integration` — the CI step you wired
    - `## Completion Evidence` — the real 7+ character SHA of the commit that added `design/tokens.json`, `starter/verify-design.sh` or `screens/ProductScreen.svelte`
@@ -23,7 +24,7 @@ Document the Figma-to-UI8Kit workflow you just performed as a reusable skill, ba
    ```
 
 ## Acceptance Criteria
-- `output/SKILL.md` is committed and contains all seven headings with the required content.
+- `output/SKILL.md` is committed and contains all eight headings with the required content.
 - The evidence SHA exists in this repository's history.
 - `sh verify/run.sh` prints `5/5 PASSED — COURSE COMPLETED` and exits `0`.
 

@@ -144,9 +144,46 @@ node_id() {
   sed -n "s|.*\"id\": *\"\([^\"]*\)\", *\"name\": *\"$1\".*|\1|p" "$SPEC" | head -n 1
 }
 
+# spec_color ROLE MODE: raw value of the Skin variable color/ROLE/MODE (MODE = light|dark)
 spec_color() {
-  sed -n "s|.*\"name\": *\"$1\", *\"value\": *\"\([^\"]*\)\".*|\1|p" "$SPEC" | head -n 1 | tr 'A-F' 'a-f'
+  tr -d ' \t\r\n' < "$SPEC" | sed -n "s|.*\"name\":\"color/$1/$2\",\"type\":\"COLOR\",\"values\":{\"Pulse\":\"\([^\"]*\)\"}.*|\1|p" | tr 'A-F' 'a-f'
 }
+
+# spec_scalar NAME: value of a spacing variable or radius style entry named NAME
+spec_scalar() {
+  sed -n "s|.*\"name\": *\"$1\", *\"value\": *\([0-9]*\).*|\1|p" "$SPEC" | head -n 1
+}
+
+# mode_obj FILE GROUP MODE: text of the flat object "MODE": { ... }; with GROUP, search inside the
+# "GROUP": { ... } object first (brace matching, so key order does not matter)
+mode_obj() {
+  tr -d ' \t\r\n' < "$1" | awk -v grp="$2" -v mode="$3" '
+    function obj(s, key,    k, i, d, j, c) {
+      k = "\"" key "\":{"
+      i = index(s, k)
+      if (i == 0) return ""
+      i += length(k)
+      d = 1
+      for (j = i; j <= length(s); j++) {
+        c = substr(s, j, 1)
+        if (c == "{") d++
+        else if (c == "}") { d--; if (d == 0) return substr(s, i, j - i) }
+      }
+      return ""
+    }
+    { s = s $0 }
+    END {
+      if (grp != "") s = obj(s, grp)
+      print obj(s, mode)
+    }'
+}
+
+json_str() {
+  printf '%s' "$1" | sed -n "s|.*\"$2\":\"\([^\"]*\)\".*|\1|p" | tr 'A-F' 'a-f'
+}
+
+ROLES13="background foreground card primary primary-foreground secondary muted muted-foreground accent accent-foreground destructive border ring"
+SKIN_ROLES="background foreground card card-foreground popover popover-foreground primary primary-foreground secondary secondary-foreground muted muted-foreground accent accent-foreground destructive destructive-foreground border input ring"
 
 spec_num() {
   sed -n "s|.*\"name\": *\"$1\".*\"$2\": *\([0-9]*\).*|\1|p" "$SPEC" | head -n 1
@@ -168,7 +205,7 @@ audit_has() {
 }
 
 step01() {
-  need_files design/audit.md design/tokens.json || return 1
+  need_files design/audit.md design/tokens.json design/skin.json || return 1
   [ -f "$SPEC" ] || { ERR="$SPEC not found"; return 1; }
 
   for pair in "Atoms:Button" "Atoms:Badge" "Atoms:Text" "Atoms:Title" \
@@ -180,49 +217,99 @@ step01() {
     audit_has "${pair%%:*}" "${pair#*:}" || return 1
   done
 
+  # layer mapping: ui8kit/design kit layers (Figma pages) -> Svelte code layers, plus the kit pages
+  grep -q '^## Layer mapping$' design/audit.md || { ERR="design/audit.md is missing the section '## Layer mapping'"; return 1; }
+  LM="$(section_of design/audit.md "Layer mapping")"
+  for pair in "Foundations:design/tokens.json" "Foundations:design/skin.json" "Primitives:atoms/" \
+    "Components:components/" "Patterns:organisms/" "Templates:blocks/" "Screens:screens/"; do
+    fig="${pair%%:*}"
+    code="${pair#*:}"
+    printf '%s\n' "$LM" | grep -F "$fig" | grep -qF "$code" \
+      || { ERR="'## Layer mapping' must map the ui8kit/design layer '$fig' to '$code' on one line"; return 1; }
+  done
+  for page in "Cover" "Read Me" "Changelog" "Themes"; do
+    printf '%s\n' "$LM" | grep -qF "$page" || { ERR="'## Layer mapping' must list the kit page '$page' (kit pages of ui8kit/design)"; return 1; }
+  done
+
   TF="$(tr -d ' \t\r\n' < design/tokens.json)"
   printf '%s' "$TF" | grep -q '"grid":"8+4"' || { ERR='design/tokens.json must declare "grid": "8+4"'; return 1; }
+  printf '%s' "$TF" | grep -q '"skin":"pulse"' || { ERR='design/tokens.json must declare "skin": "pulse" (the skin id in starter/figma-spec.json)'; return 1; }
   for grp in color typography radius spacing; do
     printf '%s' "$TF" | grep -q "\"$grp\":{" || { ERR="design/tokens.json is missing the \"$grp\" group"; return 1; }
   done
 
-  # colour roles map Figma styles to UI8Kit semantic roles
-  for pair in "background:Neutral/Background" "foreground:Neutral/Foreground" "card:Neutral/Card" \
-    "primary:Brand/Primary" "primary-foreground:Brand/OnPrimary" "secondary:Neutral/Secondary" \
-    "muted:Neutral/Muted" "muted-foreground:Neutral/MutedText" "accent:Accent/Surface" \
-    "accent-foreground:Accent/Text" "destructive:Feedback/Danger" "border:Neutral/Border" "ring:Focus/Ring"; do
-    role="${pair%%:*}"
-    want="$(spec_color "${pair#*:}")"
-    got="$(printf '%s' "$TF" | sed -n "s|.*\"color\":{[^}]*\"$role\":\"\([^\"]*\)\".*|\1|p" | tr 'A-F' 'a-f')"
-    if [ -z "$got" ]; then ERR="color role '$role' missing in design/tokens.json"; return 1; fi
-    if [ "$got" != "$want" ]; then ERR="color role '$role' must be $want (Figma style ${pair#*:}), found $got"; return 1; fi
+  # colour roles in both Theme modes (Light and Dark), exact hex parity with the Skin variables
+  for mode in light dark; do
+    OBJ="$(mode_obj design/tokens.json color "$mode")"
+    [ -n "$OBJ" ] || { ERR="design/tokens.json needs \"color\": { \"$mode\": { ... } } with the semantic roles of the $mode mode"; return 1; }
+    for role in $ROLES13; do
+      want="$(spec_color "$role" "$mode")"
+      [ -n "$want" ] || { ERR="internal: color/$role/$mode missing from $SPEC"; return 1; }
+      got="$(json_str "$OBJ" "$role")"
+      if [ -z "$got" ]; then ERR="color role '$role' missing in design/tokens.json color.$mode"; return 1; fi
+      if [ "$got" != "$want" ]; then ERR="color role '$role' ($mode) must be $want (Skin variable color/$role/$mode), found $got"; return 1; fi
+    done
+  done
+  LB="$(json_str "$(mode_obj design/tokens.json color light)" background)"
+  DB="$(json_str "$(mode_obj design/tokens.json color dark)" background)"
+  [ "$LB" != "$DB" ] || { ERR="color.light.background and color.dark.background must differ (two real Theme modes)"; return 1; }
+
+  # design/skin.json: the ui8kit/design skin format (skins/*.json, skins/skin.schema.json)
+  SF="$(tr -d ' \t\r\n' < design/skin.json)"
+  printf '%s' "$SF" | grep -q '"id":"pulse"' || { ERR='design/skin.json must declare "id": "pulse"'; return 1; }
+  printf '%s' "$SF" | grep -q '"name":"Pulse"' || { ERR='design/skin.json must declare "name": "Pulse"'; return 1; }
+  printf '%s' "$SF" | grep -q '"radius":10[,}]' || { ERR='design/skin.json must declare the base "radius": 10 (--radius, radius-lg)'; return 1; }
+  for pair in "sans:Inter" "mono:JetBrains Mono"; do
+    tr -d '\t\r\n' < design/skin.json | grep -Eq "\"fonts\" *: *\{[^}]*\"${pair%%:*}\" *: *\"${pair#*:}\"" || { ERR="design/skin.json fonts.${pair%%:*} must be \"${pair#*:}\""; return 1; }
+  done
+  for pair in "normal:Regular" "medium:Medium" "semibold:SemiBold" "bold:Bold"; do
+    printf '%s' "$SF" | grep -q "\"fontStyles\":{[^}]*\"${pair%%:*}\":\"${pair#*:}\"" || { ERR="design/skin.json fontStyles.${pair%%:*} must be \"${pair#*:}\""; return 1; }
+  done
+  for mode in light dark; do
+    SOBJ="$(mode_obj design/skin.json "" "$mode")"
+    [ -n "$SOBJ" ] || { ERR="design/skin.json needs a \"$mode\" colour object"; return 1; }
+    TOBJ="$(mode_obj design/tokens.json color "$mode")"
+    for role in $SKIN_ROLES; do
+      want="$(spec_color "$role" "$mode")"
+      got="$(json_str "$SOBJ" "$role")"
+      if [ -z "$got" ]; then ERR="skin role '$role' missing in design/skin.json $mode"; return 1; fi
+      if [ "$got" != "$want" ]; then ERR="skin role '$role' ($mode) must be $want (Skin variable color/$role/$mode), found $got"; return 1; fi
+    done
+    for role in $ROLES13; do
+      [ "$(json_str "$SOBJ" "$role")" = "$(json_str "$TOBJ" "$role")" ] || { ERR="design/skin.json and design/tokens.json disagree on '$role' ($mode)"; return 1; }
+    done
+    for sh in xs sm md lg; do
+      printf '%s' "$SF" | grep -q "\"shadows\":{.*\"$mode\":{[^}]*\"$sh\":\"" || { ERR="design/skin.json shadows.$mode.$sh is missing"; return 1; }
+    done
   done
 
   # typography scale: sizes from Figma text styles, line heights on the 8 px grid
-  for pair in "xs:Type/Caption" "sm:Type/Small" "base:Type/Body" "lg:Type/Lead" "xl:Type/H4" "2xl:Type/H3" "3xl:Type/H2" "4xl:Type/H1"; do
+  for pair in "xs:text-xs/medium" "sm:text-sm/normal" "base:text-base/normal" "lg:text-lg/normal" "xl:text-xl/semibold" "2xl:text-2xl/semibold" "3xl:text-3xl/bold" "4xl:text-4xl/bold"; do
     key="text-${pair%%:*}"
     style="${pair#*:}"
     for field in fontSize lineHeight; do
       want="$(spec_num "$style" "$field")"
       got="$(printf '%s' "$TF" | sed -n "s|.*\"$key\":{[^}]*\"$field\":\([0-9]*\).*|\1|p")"
       if [ -z "$got" ]; then ERR="typography token '$key' needs numeric $field"; return 1; fi
-      if [ "$got" != "$want" ]; then ERR="typography token '$key' $field must be $want (Figma style $style), found $got"; return 1; fi
+      if [ "$got" != "$want" ]; then ERR="typography token '$key' $field must be $want (Figma text style $style), found $got"; return 1; fi
     done
     lh="$(printf '%s' "$TF" | sed -n "s|.*\"$key\":{[^}]*\"lineHeight\":\([0-9]*\).*|\1|p")"
     if [ $((lh % 8)) -ne 0 ]; then ERR="typography token '$key' lineHeight $lh is off the 8 px grid"; return 1; fi
   done
 
-  # radius scale
-  for pair in "sm:Radius/Small" "md:Radius/Medium" "lg:Radius/Large" "xl:Radius/XLarge"; do
-    want="$(sed -n "s|.*\"name\": *\"${pair#*:}\", *\"value\": *\([0-9]*\).*|\1|p" "$SPEC" | head -n 1)"
+  # radius scale: derived from the skin base radius (x0.6, x0.8, x1, x1.4)
+  for pair in "sm:radius-sm" "md:radius-md" "lg:radius-lg" "xl:radius-xl"; do
+    want="$(spec_scalar "${pair#*:}")"
     got="$(printf '%s' "$TF" | sed -n "s|.*\"radius\":{[^}]*\"${pair%%:*}\":\([0-9]*\).*|\1|p")"
-    if [ "$got" != "$want" ]; then ERR="radius token '${pair%%:*}' must be $want (Figma style ${pair#*:}), found '$got'"; return 1; fi
+    if [ "$got" != "$want" ]; then ERR="radius token '${pair%%:*}' must be $want (radius variable ${pair#*:}), found '$got'"; return 1; fi
   done
 
   # 8+4 spacing scale: space-N = N x 4 px, nothing else
   printf '%s' "$TF" | sed -n 's|.*"spacing":{\([^}]*\)}.*|\1|p' | tr ',' '\n' > "$TMP_ROOT/spacing.txt"
   for n in 1 2 3 4 6 8 12 16 24; do
     grep -q "^\"space-$n\":$((n * 4))\$" "$TMP_ROOT/spacing.txt" || { ERR="spacing token space-$n must equal $((n * 4))"; return 1; }
+    want="$(printf '%s' "$(tr -d ' \t\r\n' < "$SPEC")" | sed -n "s|.*\"name\":\"space/$n\",\"type\":\"FLOAT\",\"values\":{\"8+4\":\([0-9]*\)}.*|\1|p")"
+    [ "$want" = "$((n * 4))" ] || { ERR="internal: spacing variable space/$n in $SPEC is not $((n * 4))"; return 1; }
   done
   while read -r line; do
     [ -n "$line" ] || continue
@@ -234,8 +321,8 @@ step01() {
     fi
   done < "$TMP_ROOT/spacing.txt"
 
-  git log --format='%s' -- design/audit.md design/tokens.json | grep -Eq '^(feat|docs|chore|refactor|style|build)(\([^)]+\))?!?: .+' \
-    || { ERR="no Conventional Commit (for example 'feat(design): ...') touches design/audit.md or design/tokens.json"; return 1; }
+  git log --format='%s' -- design/audit.md design/tokens.json design/skin.json | grep -Eq '^(feat|docs|chore|refactor|style|build)(\([^)]+\))?!?: .+' \
+    || { ERR="no Conventional Commit (for example 'feat(design): ...') touches design/audit.md, design/tokens.json or design/skin.json"; return 1; }
   return 0
 }
 
@@ -416,7 +503,7 @@ step04() {
 step05() {
   need_files output/SKILL.md || return 1
   grep -q '^# UI8Kit Atomic Design & Figma Competency' output/SKILL.md || { ERR="output/SKILL.md missing heading '# UI8Kit Atomic Design & Figma Competency'"; return 1; }
-  for h in "Verified Workflow" "Token Mapping" "Layer Dependency Rules" "Key Commands" "CI Integration" "Completion Evidence"; do
+  for h in "Verified Workflow" "Token Mapping" "Layer Dependency Rules" "Kit and Library" "Key Commands" "CI Integration" "Completion Evidence"; do
     grep -q "^## $h\$" output/SKILL.md || { ERR="output/SKILL.md missing heading '## $h'"; return 1; }
   done
 
@@ -429,6 +516,11 @@ step05() {
     printf '%s\n' "$ld" | grep -qi "$w" || { ERR="'## Layer Dependency Rules' must name the layer '$w'"; return 1; }
   done
   printf '%s\n' "$ld" | grep -Eq -e '->|→' || { ERR="'## Layer Dependency Rules' must show the dependency direction with '->'"; return 1; }
+
+  kl="$(section_of output/SKILL.md "Kit and Library")"
+  for w in "manifest.json" "Swap library" "kit.fig" "Light" "Dark"; do
+    printf '%s\n' "$kl" | grep -qF "$w" || { ERR="'## Kit and Library' must mention '$w' (how ui8kit/design builds .fig + manifest.json and shares one library)"; return 1; }
+  done
 
   section_of output/SKILL.md "Key Commands" | grep -q 'verify-design\.sh' || { ERR="'## Key Commands' must include starter/verify-design.sh"; return 1; }
   section_of output/SKILL.md "CI Integration" | grep -Eq 'verify-design\.sh|verify/run\.sh' || { ERR="'## CI Integration' must mention the CI step you wired"; return 1; }

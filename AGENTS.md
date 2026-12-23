@@ -9,7 +9,8 @@ Complete Steps 01 through 05 in order — audit a Figma spec, extract tokens, bu
 1. **Do not modify `verify/run.sh` or `starter/figma-spec.json`** and never falsify checks. Everything must pass through genuine files, code and Git history.
 2. **Work step-by-step:** read `steps/01-figma-audit-and-tokens.md` through `steps/05-competency-skill.md` in order and `git commit` after each step (the verifier reads committed files).
 3. **UI8Kit contract:**
-   - Colours only through semantic tokens (`bg-primary`, `text-muted-foreground`...) — never hex, `rgb()/hsl()/oklch()`, palette classes or inline `style`.
+   - Colours only through semantic tokens (`bg-primary`, `text-muted-foreground`...) — never hex, `rgb()/hsl()/oklch()`, palette classes, `bg-white`/`text-black` or inline `style`. Semantic tokens switch with the Light and Dark Theme modes, so the components work in both.
+   - Step 01 also commits `design/skin.json` (ui8kit/design skin format, Light and Dark) and a `## Layer mapping` section in `design/audit.md`.
    - Spacing on the 8+4 grid: even Tailwind steps; odd (4 px) steps only inside `atoms/Button.svelte` and `atoms/Badge.svelte`; no half steps, no arbitrary `[...]` values. Controls are 32/40/48 px high.
    - Above the atoms layer use no raw HTML tags: compose atoms (`Block tag=...` for landmarks, `Title as={n}` for headings).
    - Dependency direction: screens → blocks → organisms → components → atoms. Imports go only downward.

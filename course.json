@@ -2,7 +2,7 @@
   "schema": "urn:gitcourse:course:1",
   "id": "ui8kit-atomic-design-figma",
   "slug": "ui8kit-atomic-figma",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "locale": "en",
   "title": "UI8Kit → Atomic Design & Figma",
   "summary": "Hands-on, agent-native course: decompose a Figma screen into UI8Kit Atomic Design layers (atoms, components, organisms, blocks, screens) on the 8+4 grid, verified by a deterministic POSIX checker.",
@@ -30,7 +30,8 @@
       "title": "Figma Layout Audit & Design Tokens Extraction",
       "artifacts": [
         "design/audit.md",
-        "design/tokens.json"
+        "design/tokens.json",
+        "design/skin.json"
       ]
     },
     {
