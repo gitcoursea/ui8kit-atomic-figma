@@ -1,0 +1,15 @@
+on:
+  push:
+    - workflows: [verify-course]
+  pull_request:
+    - workflows: [verify-course]
+
+workflows:
+  verify-course:
+    tasks:
+      - name: verify
+        cubes:
+          - name: run-verifier
+            image: alpine/git
+            script:
+              - sh verify/run.sh

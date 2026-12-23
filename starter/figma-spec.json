@@ -1,0 +1,64 @@
+{
+  "schema": "urn:gitcourse:figma-spec:1",
+  "source": "ui8kit/design conventions (Figma frame export, simplified)",
+  "file": { "name": "Pulse Product Screen", "page": "Screens", "grid": "8+4", "breakpoint": 1440 },
+  "styles": {
+    "colors": [
+      { "name": "Neutral/Background", "value": "#ffffff" },
+      { "name": "Neutral/Foreground", "value": "#0f172a" },
+      { "name": "Neutral/Card", "value": "#f8fafc" },
+      { "name": "Neutral/Secondary", "value": "#e2e8f0" },
+      { "name": "Neutral/Muted", "value": "#f1f5f9" },
+      { "name": "Neutral/MutedText", "value": "#64748b" },
+      { "name": "Neutral/Border", "value": "#cbd5e1" },
+      { "name": "Brand/Primary", "value": "#0369a1" },
+      { "name": "Brand/OnPrimary", "value": "#f0f9ff" },
+      { "name": "Accent/Surface", "value": "#e0f2fe" },
+      { "name": "Accent/Text", "value": "#075985" },
+      { "name": "Feedback/Danger", "value": "#dc2626" },
+      { "name": "Focus/Ring", "value": "#38bdf8" }
+    ],
+    "text": [
+      { "name": "Type/Caption", "fontFamily": "Inter", "fontSize": 12, "lineHeight": 16, "fontWeight": 500 },
+      { "name": "Type/Small", "fontFamily": "Inter", "fontSize": 14, "lineHeight": 24, "fontWeight": 400 },
+      { "name": "Type/Body", "fontFamily": "Inter", "fontSize": 16, "lineHeight": 24, "fontWeight": 400 },
+      { "name": "Type/Lead", "fontFamily": "Inter", "fontSize": 18, "lineHeight": 24, "fontWeight": 400 },
+      { "name": "Type/H4", "fontFamily": "Inter", "fontSize": 20, "lineHeight": 32, "fontWeight": 600 },
+      { "name": "Type/H3", "fontFamily": "Inter", "fontSize": 24, "lineHeight": 32, "fontWeight": 600 },
+      { "name": "Type/H2", "fontFamily": "Inter", "fontSize": 30, "lineHeight": 40, "fontWeight": 700 },
+      { "name": "Type/H1", "fontFamily": "Inter", "fontSize": 36, "lineHeight": 48, "fontWeight": 700 }
+    ],
+    "radii": [
+      { "name": "Radius/Small", "value": 6 },
+      { "name": "Radius/Medium", "value": 8 },
+      { "name": "Radius/Large", "value": 10 },
+      { "name": "Radius/XLarge", "value": 14 }
+    ],
+    "spacing": [
+      { "name": "Space/1", "value": 4 },
+      { "name": "Space/2", "value": 8 },
+      { "name": "Space/3", "value": 12 },
+      { "name": "Space/4", "value": 16 },
+      { "name": "Space/6", "value": 24 },
+      { "name": "Space/8", "value": 32 },
+      { "name": "Space/12", "value": 48 },
+      { "name": "Space/16", "value": 64 },
+      { "name": "Space/24", "value": 96 }
+    ]
+  },
+  "nodes": [
+    { "id": "20:1", "name": "Button", "type": "COMPONENT_SET", "variants": { "Variant": ["Default", "Secondary", "Outline", "Ghost"], "Size": [ { "name": "sm", "height": 32, "paddingX": 12 }, { "name": "default", "height": 36, "paddingX": 16 }, { "name": "lg", "height": 48, "paddingX": 24 } ] }, "fillStyle": "Brand/Primary", "textStyle": "Type/Small", "radiusStyle": "Radius/Medium", "instances": [] },
+    { "id": "20:2", "name": "Badge", "type": "COMPONENT_SET", "variants": { "Variant": ["Default", "Secondary", "Outline", "Destructive"] }, "height": 24, "paddingX": 8, "paddingY": 4, "fillStyle": "Accent/Surface", "textStyle": "Type/Caption", "radiusStyle": "Radius/XLarge", "instances": [] },
+    { "id": "20:3", "name": "Text", "type": "COMPONENT_SET", "variants": { "Size": ["xs", "sm", "base", "lg"], "Tone": ["default", "muted"] }, "textStyle": "Type/Body", "instances": [] },
+    { "id": "20:4", "name": "Title", "type": "COMPONENT_SET", "variants": { "Level": ["1", "2", "3", "4"] }, "textStyle": "Type/H1", "instances": [] },
+    { "id": "30:1", "name": "StatCard", "type": "COMPONENT", "layoutMode": "VERTICAL", "padding": 24, "itemSpacing": 8, "fillStyle": "Neutral/Card", "strokeStyle": "Neutral/Border", "radiusStyle": "Radius/Large", "instances": ["Text", "Title", "Badge"] },
+    { "id": "30:2", "name": "NavItem", "type": "COMPONENT", "layoutMode": "HORIZONTAL", "paddingX": 16, "paddingY": 8, "itemSpacing": 10, "textStyle": "Type/Small", "radiusStyle": "Radius/Medium", "instances": ["Text"] },
+    { "id": "30:3", "name": "PricingCard", "type": "COMPONENT", "layoutMode": "VERTICAL", "padding": 20, "itemSpacing": 16, "fillStyle": "Neutral/Card", "strokeStyle": "Neutral/Border", "radiusStyle": "Radius/XLarge", "instances": ["Badge", "Title", "Text", "Button"] },
+    { "id": "40:1", "name": "Header", "type": "FRAME", "role": "banner", "width": 1440, "height": 64, "layoutMode": "HORIZONTAL", "paddingX": 32, "paddingY": 8, "itemSpacing": 16, "fillStyle": "Neutral/Background", "strokeStyle": "Neutral/Border", "instances": ["Text", "NavItem", "NavItem", "NavItem", "Button"] },
+    { "id": "40:2", "name": "Footer", "type": "FRAME", "role": "contentinfo", "width": 1440, "layoutMode": "HORIZONTAL", "paddingX": 32, "paddingY": 48, "itemSpacing": 32, "fillStyle": "Neutral/Muted", "instances": ["Text", "NavItem", "NavItem", "NavItem"] },
+    { "id": "50:1", "name": "HeroBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 24, "fillStyle": "Neutral/Background", "instances": ["Badge", "Title", "Text", "Button", "Button"] },
+    { "id": "50:2", "name": "FeaturesBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 32, "fillStyle": "Neutral/Muted", "instances": ["Title", "Text", "StatCard", "StatCard", "StatCard"] },
+    { "id": "50:3", "name": "PricingBlock", "type": "FRAME", "role": "section", "width": 1440, "layoutMode": "VERTICAL", "paddingX": 32, "paddingY": 96, "itemSpacing": 32, "fillStyle": "Neutral/Background", "instances": ["Title", "Text", "PricingCard", "PricingCard", "PricingCard"] },
+    { "id": "60:1", "name": "ProductScreen", "type": "FRAME", "role": "screen", "width": 1440, "layoutMode": "VERTICAL", "itemSpacing": 0, "fillStyle": "Neutral/Background", "instances": ["Header", "HeroBlock", "FeaturesBlock", "PricingBlock", "Footer"] }
+  ]
+}

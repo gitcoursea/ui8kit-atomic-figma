@@ -1,0 +1,7 @@
+variables:
+  GIT_DEPTH: "0"
+
+verify:
+  image: alpine/git
+  script:
+    - sh verify/run.sh
